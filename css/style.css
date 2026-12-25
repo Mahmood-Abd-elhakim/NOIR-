@@ -49,6 +49,30 @@ button {
     max-width: 1400px;
     margin-inline: auto;
 }
+.btn{
+    text-transform: uppercase;
+    background: var(--color-accent);
+    border-radius: var(--border-radius-s);
+    transition: var(--transition);
+    color: var(--color-btn-text);
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 95%;
+    height: 35px;
+    margin-inline: auto;
+    padding: 10px;
+    cursor: pointer;
+}
+.btn:hover{
+    border: 2px solid var(--color-accent);
+    color: var(--color-btn-text-alt);
+    background: transparent;
+}
+
 /*=============================================*/
 
 @media (max-width: 1200px) {
@@ -159,7 +183,7 @@ nav .container .search.active{
     width: 45%;
 }
 
-/* start nav imput media */
+/* ================= start nav imput media ================= */
 @media (max-width: 1200px) {
     nav .container .search.active{
         margin-inline-start: 10px;
@@ -198,10 +222,11 @@ nav .container .search.active{
         justify-content: flex-start;
         background-color: var(--color-sidebar);
         width: 350px;
-        height: calc(100vh - 70px);
+        height: calc(100dvh - 70px);
         gap: 25px;
         border-inline-end: 2px solid var(--color-border);
         transition: var(--transition);
+        z-index: 5;
     }
     nav .container aside ul.active{
         inset: 0;
@@ -265,7 +290,21 @@ nav .container .search.active{
         width: 65%;
     }
 }
-/*  */
+@media (max-width: 768px) {
+    nav .container{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    nav .container .search {
+        order: 4;
+    }
+    nav .container .search.active {
+        order: 4;
+        width: 100%;
+    }
+}
+/* ================= end nav imput media ================= */
+
 nav .container .search input{
     background-color: transparent;
     padding-inline-start: 25px;
@@ -308,6 +347,7 @@ nav .actions{
     gap: 15px;
     flex: 0.15;
     justify-content: space-between;
+    padding-inline: 10px;
 }
 nav .actions div span i{
     transition: var(--transition);
@@ -345,7 +385,7 @@ nav .actions div span span{
  inset-block-start: 5px;
  inset-inline-end: -400px;
  width: 400px;
- height: calc(100vh - 10px);
+ height: calc(100dvh - 10px);
  z-index: 2000;
  padding: 20px;
  background-color: var(--color-sidebar);
@@ -431,7 +471,7 @@ nav .actions div span span{
     justify-content: space-between;
     margin-top: auto; 
 }
-.slide-cart .items-in-cart .item .product-text div div{
+div .input{
     width: 65%;
     height: 35px;
     background-color: var(--color-surface);
@@ -439,21 +479,29 @@ nav .actions div span span{
     border: 1px solid var(--color-border);
     overflow: hidden;
 }
-.slide-cart .items-in-cart .item .product-text div div span{
+ .input button{
     width: 20%;
     text-align: center;
     font-size: var(--font-size-m);
+    background-color: transparent;
+    outline: none;
+    border: none;
     align-self: center;
     cursor: pointer;
 }
-.slide-cart .items-in-cart .item .product-text div div input{
+ .input button:hover{
+    color: var(--color-accent);
+ }
+.input input{
     width: 60%;
     padding-inline-start: 25%;
     border: none;
     outline: none;
     background-color: var(--color-surface);
 }
-.slide-cart .items-in-cart .item .product-text div button{
+.slide-cart .items-in-cart .item .product-text div #deletItem{
+    outline: none;
+    border: none;
     background-color: transparent;
     border: none;
     outline: none;
@@ -461,7 +509,7 @@ nav .actions div span span{
     color: var(--color-text-secondary);
     transition: var(--transition);
 }
-.slide-cart .items-in-cart .item .product-text div button:hover{
+.slide-cart .items-in-cart .item .product-text div #deletItem:hover{
     transform: scale(1.2);
     color: var(--color-red);
 }
@@ -485,42 +533,22 @@ nav .actions div span span{
     align-items: center;
     margin-bottom: 20px;
     /* margin-top: -10px; */
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-medium);
 }
 .slide-cart .footer-cart > form{
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
-.slide-cart .footer-cart > form button{
-    text-transform: uppercase;
-    background: var(--color-accent);
-    border-radius: var(--border-radius-s);
-    transition: var(--transition);
-    color: var(--color-btn-text);
-    border: none;
-    outline: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;    
-    width: 95%;
-    height: 35px;
-    margin-inline: auto;
-    padding: 10px;
-    cursor: pointer;   
-}
-.slide-cart .footer-cart > form button:hover{
-    border: 2px solid var(--color-accent);
-    color: var(--color-btn-text-alt);
-    background: transparent;
-}
+.slide-cart .footer-cart > form button, 
 .slide-cart .footer-cart > form a{
     text-transform: uppercase;
-    background: transparent;
-    border: 2px solid var(--color-accent);
+    background: var(--color-accent);
     border-radius: var(--border-radius-s);
     transition: var(--transition);
-    color: var(--color-btn-text-alt);
+    color: var(--color-btn-text);
+    border: none;
     outline: none;
     display: flex;
     align-items: center;
@@ -532,37 +560,259 @@ nav .actions div span span{
     padding: 10px;
     cursor: pointer;   
 }
+.slide-cart .footer-cart > form button:hover, 
 .slide-cart .footer-cart > form a:hover{
-    background: var(--color-accent);
-    color: var(--color-btn-text);
-    border: none;
+    border: 2px solid var(--color-accent);
+    color: var(--color-btn-text-alt);
+    background: transparent;
 }
-
-
-
-
-
-
-
-
-
-
-
-
+/* end slide cart */
 
 main {
     margin-top: var(--nav-height);
 }
 
-
-
-
-
-
-
-
-
-
-main{
-    margin-top: var(--nav-height);
+/* start swiper hero */
+main .hero{
+    width: 100%;
+    margin-bottom: 25px;
 }
+main .hero .swiper-hero{
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+main .hero .swiper-hero img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right;
+}
+main .hero .swiper-wrapper{
+    box-sizing: initial;
+    display: flex;
+    height: 100%;
+    position: relative;
+    transition-property: transform;
+    transition-timing-function: var(--swiper-wrapper-transition-timing-function, initial);
+    width: 100%;
+    z-index: 1;
+}
+main .hero .swiper-hero .btn-swip{
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    transform: translateY(-100%);
+    border: 1.5px solid var(--white);
+    border-radius: var(--border-radius-circle);
+    margin-inline: 5px;
+    outline: none;
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    color: var(--white);
+    padding: 8px 8px;
+    height: 35px;
+    width: 35px;
+}
+.swiper-hero .swiper-button-prev{
+    left: calc(100% - 100px)
+}
+.swiper-hero .hero-text{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    inset-inline-start: auto;
+    z-index: 10;
+    display: block;
+    text-align: start;
+    text-transform: capitalize;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.4;
+    pointer-events: none;
+    user-select: none;
+}
+.swiper-hero .hero-text p{
+    font-size: var(--font-size-l);
+}
+.swiper-hero .hero-text p span{
+    color: var(--color-accent);
+}
+.swiper-hero .hero-text h1{
+    font-size: 55px;
+    font-weight: var(--font-weight-medium);
+    max-width: 400px;
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+.swiper-hero .hero-text h1 span{
+    color: var(--color-accent);
+}
+.swiper-hero .hero-text .shop-btn{
+    width: fit-content;
+    padding-inline: 20px;
+    margin: unset;
+    margin-top: 25px;
+    pointer-events: auto;
+}
+
+/* ================= start swiper heromedia ================= */
+@media (max-width: 768px) {
+    .swiper-hero .hero-text p{
+        font-size: var(--font-size-n);
+    }
+    .swiper-hero .hero-text h1{
+        font-size: var(--font-size-xxl);
+        font-weight: var(--font-weight-medium);
+        max-width: 250px;
+        line-height: 1.15;
+        margin-bottom: 15px;
+    }
+    .swiper-hero .hero-text{
+        top: unset;
+        bottom: 0;
+        transform: translateY(-25px);
+    }
+    main .hero .swiper-hero img{
+        object-fit: fill;
+    }
+    main .hero .swiper-hero{
+        height: 50vh;
+    }
+}
+
+/* ================= end swiper hero media ================= */
+
+/* end swiper hero  */
+
+/* start category */
+
+
+/* end category */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* end trending */
+.trending{
+    margin-bottom: 50px;
+}
+
+.header-trending {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-block: 25px;
+}
+.header-trending h2{
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-xl);
+    text-transform: capitalize;
+}
+.header-trending p {
+    color: var(--color-text-secondary);
+}
+.header-trending a{
+    font-size: var(--font-size-n);
+    text-transform: capitalize;
+    transition: var(--transition);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 5px;
+}
+.header-trending a i {
+    color: var(--color-accent);
+}
+.header-trending a:hover{
+    color: var(--color-accent);
+    transform: translateX(10px);
+    border-bottom: 2px solid transparent;
+}
+.trending-swiper .product a {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-product-bg);
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 10px;
+}
+.trending-swiper .product a img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: var(--transition);
+}
+.trending-swiper .product a .hover-img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    scale: 0.5;
+}
+.trending-swiper .product a:hover .img {
+    opacity: 0;
+    scale: 0;
+}
+.trending-swiper .product a:hover .hover-img {
+    opacity: 1;
+    scale: 1.1;
+}
+.trending .trending-slid .products-btns-swip{
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    margin: 25px 0;
+    gap: 25px;
+}
+.trending-swiper .product .product-img span{
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    padding: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.trending-swiper .product .product-img span:hover{
+    transform: scale(1.2);
+    color: var(--color-accent);
+}
+.trending-swiper .product .product-text{
+    font-size: var(--font-size-l);
+    text-transform: capitalize;
+    margin-bottom: 5px;
+    padding-right: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.trending-swiper .product .product-price{
+    display: flex;
+    justify-content: space-between;
+}
+.trending-swiper .product .product-price span i{
+    color: var(--color-accent);
+}
+.trending-swiper .product button{
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+
+/* end trending */
