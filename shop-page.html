@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOIRÉ | Shop</title>
+
+    <!-- font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- file CSS -->
+    <link rel="stylesheet" href="css/root.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/shop-page.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html"><img src="img/big-logo.png" alt="NOIRÉ"></a>
+                </div>
+
+                <aside>
+                    <span class="open-nav"><i class="fa-solid fa-bars"></i></span>
+                    <ul>
+                        <li><a href="index.html">home</a></li>
+                        <li class="active"><a href="shop-page.html">shop</a></li>
+                        <li><a href="">about</a></li>
+                        <li><a href="">contact</a></li>
+                        <li><a href="">Settings</a></li>
+                        <li class="close-nav"><i class="fa-solid fa-xmark"></i></li>
+                    </ul>
+                </aside>
+
+                <form class="search">
+                    <input type="search" placeholder="Search products...">
+                    <span id="open-and-colse"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                    <button type="submit"><i class="fa-brands fa-sistrix"></i></button>
+                </form>
+
+                <div class="actions">
+                    <div class="login">
+                        <span>
+                            <a href="#"><i class="fa-regular fa-user"></i></a>
+                        </span>
+                    </div>
+
+                    <div class="wishlist">
+                        <span>
+                            <a href="#"><i class="fa-regular fa-heart"></i></a>
+                            <span>0</span>
+                        </span>
+                    </div>
+
+                    <div class="cart">
+                        <span>
+                            <i class="fa-brands fa-opencart"></i>
+                            <span>0</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="slide-cart">
+        <div class="header-cart">
+            <h3>your cart <span class="items-cont-in-cart">( 0 items )</span></h3>
+            <span id="cart-close-icon"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+
+        <div class="items-in-cart"></div>
+
+        <div class="prices">
+            <div class="price">
+                <p>subtotal</p>
+                <p id="subtotal">$0.00</p>
+            </div>
+
+            <div class="shipping">
+                <p>shipping</p>
+                <p>free</p>
+            </div>
+
+            <div class="tax">
+                <p>Tax 8%</p>
+                <p>$0.00</p>
+            </div>
+        </div>
+
+        <div class="footer-cart">
+            <div>
+                <p>total</p>
+                <p id="total">$0.00</p>
+            </div>
+
+            <form action="" class="btns-cart">
+                <button type="submit">checkout now</button>
+                <a href="cart.html">view cart</a>
+            </form>
+        </div>
+    </section>
+
+    <main>
+        <section class="shop-products">
+            <div class="container">
+
+                <div class="top-text">
+                    <h1>shop our collection</h1>
+                    <p>Find your perfect style</p>
+                </div>
+
+                <div class="full-data">
+                    <div class="filters">
+                        <div class="filters-data">
+                            <h3>Categories</h3>
+                            <ul>
+                                <li><label><input type="radio" name="category" value="all" checked> All</label></li>
+                                <li><label><input type="radio" name="category" value="men"> Men</label></li>
+                                <li><label><input type="radio" name="category" value="women"> Women</label></li>
+                                <li><label><input type="radio" name="category" value="accessories"> Accessories</label></li>
+                                <li><label><input type="radio" name="category" value="footwear"> Footwear</label></li>
+                            </ul>
+                        </div>
+
+                        <div class="range">
+                            <h3>price range</h3>
+                            <p>$0 - $200</p>
+                            <input type="range" min="0" max="200" value="200" aria-label="Maximum price">
+                        </div>
+
+                        <button class="btn" type="button">Apply Filters</button>
+                    </div>
+
+                    <div class="shop-cards">
+                        <div class="top">
+                            <div class="search-bar">
+                                <button type="button" aria-label="Search"><i class="fa-brands fa-sistrix"></i></button>
+                                <input type="search" placeholder="Search products...">
+                            </div>
+
+                            <select aria-label="Sort products">
+                                <option value="popular" selected>Sort by: Popular</option>
+                                <option value="new">Sort by: New</option>
+                                <option value="best">Sort by: Best Seller</option>
+                                <option value="top">Sort by: Top Rated</option>
+                            </select>
+                        </div>
+
+                        <div class="cards">
+
+                            <div class="card" data-category="category">
+                                <div class="dis">
+                                    <span>15.35%</span>
+                                </div>
+                                <a href="#">
+                                    <img class="img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/1.webp" alt="">
+                                    <img class="hover-img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/2.webp" alt="">
+                                </a>
+                                <div class="text">
+                                    <div class="name">
+                                        <p>Blue &amp; Black Check Shirt</p>
+                                        <button class="wishlist"> <i class="fa-solid fa-heart"></i> </button>
+                                    </div>
+
+                                    <p class="new-price">$25.39 <span class="old-price">$29.99</span> </p>
+
+                                    <div class="reat-cart">
+                                        <p><i class="fa-solid fa-star"></i><span>3.64</span></p>
+                                        <button data-id="id"><i class="fa-brands fa-opencart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" data-category="category">
+                                <div class="dis">
+                                    <span>15.35%</span>
+                                </div>
+                                <a href="#">
+                                    <img class="img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/1.webp" alt="">
+                                    <img class="hover-img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/2.webp" alt="">
+                                </a>
+                                <div class="text">
+                                    <div class="name">
+                                        <p>Blue &amp; Black Check Shirt</p>
+                                        <button class="wishlist "> <i class="fa-solid fa-heart"></i> </button>
+                                    </div>
+
+                                    <p class="new-price">$25.39 <span class="old-price">$29.99</span> </p>
+
+                                    <div class="reat-cart">
+                                        <p><i class="fa-solid fa-star"></i><span>3.64 </span></p>
+                                        <button data-id="id"><i class="fa-brands fa-opencart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" data-category="category">
+                                <div class="dis">
+                                    <span>15.35%</span>
+                                </div>
+                                <a href="#">
+                                    <img class="img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/1.webp" alt="">
+                                    <img class="hover-img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/2.webp" alt="">
+                                </a>
+                                <div class="text">
+                                    <div class="name">
+                                        <p>Blue &amp; Black Check Shirt</p>
+                                        <button class="wishlist"> <i class="fa-solid fa-heart"></i> </button>
+                                    </div>
+
+                                    <p class="new-price">$25.39 <span class="old-price">$29.99</span> </p>
+
+                                    <div class="reat-cart">
+                                        <p><i class="fa-solid fa-star"></i><span>3.64 </span></p>
+                                        <button data-id="id"><i class="fa-brands fa-opencart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" data-category="category">
+                                <div class="dis">
+                                    <span>15.35%</span>
+                                </div>
+                                <a href="#">
+                                    <img class="img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/1.webp" alt="">
+                                    <img class="hover-img" src="https://cdn.dummyjson.com/product-images/mens-shirts/blue-&amp;-black-check-shirt/2.webp" alt="">
+                                </a>
+                                <div class="text">
+                                    <div class="name">
+                                        <p>Blue &amp; Black Check Shirt</p>
+                                        <button class="wishlist active"> <i class="fa-solid fa-heart"></i> </button>
+                                    </div>
+
+                                    <p class="new-price">$25.39 <span class="old-price">$29.99</span> </p>
+
+                                    <div class="reat-cart">
+                                        <p><i class="fa-solid fa-star"></i><span>3.64 </span></p>
+                                        <button data-id="id"><i class="fa-brands fa-opencart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shop-footer">
+                    <ul>
+                        <li><button type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button></li>
+                        <li class="active"><button type="button">1</button></li>
+                        <li><button type="button">2</button></li>
+                        <li><button type="button">3</button></li>
+                        <li><button type="button">4</button></li>
+                        <li><button type="button" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div class="footer">
+            <div class="brand-column">
+                <a href="index.html"><img src="img/footer-logo.webp" alt="NOIRÉ"></a>
+                <p>Redefining modern fashion with timeless style and premium quality.</p>
+                <aside>
+                    <a href="" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                </aside>
+            </div>
+
+            <div class="quick-links">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="index.html">Home<i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="shop-page.html">Shop<i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="">About Us<i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="">Contact Us<i class="fa-solid fa-angle-right"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="customer-service">
+                <h2>Customer Service</h2>
+                <ul>
+                    <li><a href="">My Account<i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="">Order Tracking<i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="">Shipping &amp; Returns<i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="">FAQs<i class="fa-solid fa-angle-right"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="newsletter">
+                <h2>STAY IN STYLE</h2>
+                <p>Subscribe to receive updates, exclusive offers, and new arrivals.</p>
+                <form action="">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <hr>
+
+    <div class="footer-bottom container">
+        <p>© 2026 NOIRÉ. All Rights Reserved.</p>
+        <p><a href="">Privacy Policy</a> | <a href="">Terms &amp; Conditions</a></p>
+    </div>
+
+    <script type="module" src="js/sherd/events/mobileNav.js"></script>
+    <script type="module" src="js/sherd/events/search.js"></script>
+    <script type="module" src="js/sherd/events/slideCart.js"></script>
+    <script src="js/items-shop-page.js"></script>
+    <script src="js/mine.js"></script>
+
+</body>
+</html>
