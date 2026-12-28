@@ -328,6 +328,16 @@ nav .container .search span{
     border-radius: 0 8px 8px 0;
     padding: 5px;
     cursor: pointer;
+    transition: var(--transition);
+}
+nav .container .search span:hover{
+    color: var(--color-btn-text);
+}
+nav .container .search span i{
+    transition: var(--transition);
+}
+nav .container .search span.active i{
+    transform: rotate(180deg);
 }
 nav .container .search button{
     position: absolute;
@@ -356,6 +366,7 @@ nav .actions div span i{
 }
 nav .actions div span i:hover{
     color: var(--color-accent);
+    font-weight: 900;
     transform: scale(1.2);
 }
 nav .actions div span{
@@ -543,8 +554,7 @@ div .input{
     flex-direction: column;
     gap: 10px;
 }
-.slide-cart .footer-cart > form button, 
-.slide-cart .footer-cart > form a{
+.slide-cart .footer-cart > form button{
     text-transform: uppercase;
     background: var(--color-accent);
     border-radius: var(--border-radius-s);
@@ -562,11 +572,24 @@ div .input{
     padding: 10px;
     cursor: pointer;   
 }
-.slide-cart .footer-cart > form button:hover, 
-.slide-cart .footer-cart > form a:hover{
+.slide-cart .footer-cart > form button:hover{
     border: 2px solid var(--color-accent);
     color: var(--color-btn-text-alt);
     background: transparent;
+}
+.slide-cart .footer-cart > form a{
+    text-transform: capitalize;
+    transition: var(--transition);
+    margin-inline-start: auto;
+    padding-inline: 20px;
+}
+.slide-cart .footer-cart > form a i{
+    color: var(--color-accent);
+    padding-inline-start: 10px;
+}
+.slide-cart .footer-cart > form a:hover{
+    color: var(--color-accent);
+    transform: translateX(10px);
 }
 /* end slide cart */
 
@@ -847,13 +870,17 @@ main .hero .swiper-hero .btn-swip:hover{
     inset-block-start: 0;
     inset-inline-end: 0;
     padding: 10px;
-    font-size: 22px;
+    font-size: var(--font-size-xxl);
     cursor: pointer;
     transition: var(--transition);
 }
-.trending-swiper .product .product-img span:hover{
-    transform: scale(1.2);
+.trending-swiper .product .product-img span i{
+    transition: var(--transition);
+}
+.trending-swiper .product .product-img span:hover i{
     color: var(--color-accent);
+    font-weight: 900;
+    scale: 1.2;
 }
 .trending-swiper .product .product-text{
     font-size: var(--font-size-l);
@@ -1210,8 +1237,8 @@ footer .footer{
     outline: none;
     border: none;
     height: 100%;
-    width: 30%;
-    padding-inline: 5px;
+    width: auto;
+    padding-inline: 24px;
     background-color: var(--color-accent);
     color: var(--color-btn-text);
 }

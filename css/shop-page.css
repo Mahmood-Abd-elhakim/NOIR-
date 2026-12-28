@@ -54,7 +54,7 @@
     color: var(--color-text-secondary);
     font-size: var(--font-size-m);
 }
-input[type="radio"] {
+.shop-products .full-data .filters input[type="radio"] {
     accent-color: var(--color-accent);
     cursor: pointer;
     width: 18px;
@@ -66,7 +66,7 @@ input[type="radio"] {
     margin-right: 5px;
     transition: var(--transition)
 }
-input[type="radio"]:checked {
+.shop-products .full-data .filters input[type="radio"]:checked {
     background-color: var(--color-accent);
     border-color: var(--color-accent);
 }
@@ -151,6 +151,10 @@ input[type="range"] {
 }
 .shop-cards .cards .card{
     position: relative;
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius-s);
+    background-color: var(--color-sidebar);
+    overflow: hidden;
 }
 .shop-cards .cards .card .dis{
     position: absolute;
@@ -172,7 +176,7 @@ input[type="range"] {
     position: relative;
     overflow: hidden;
     background: var(--color-product-bg);
-    border-radius: 8px 8px 0 0;
+    border-radius: 5px 5px 0 0;
     margin-bottom: 10px
 }
 .shop-cards .cards .card a img {
@@ -196,32 +200,46 @@ input[type="range"] {
     opacity: 1;
     scale: 1.1;
 }
+.shop-cards .cards .card .text{
+    padding: 10px;
+}
 .shop-cards .cards .card .text .name {
-    font-size: var(--font-size-l);
     text-transform: capitalize;
     margin-bottom: 5px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 25px;
 }
 .shop-cards .cards .card .text .name p {
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    line-clamp: 2;
+    min-height: 45px;
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-normal);
+    text-transform: uppercase;
 }
 .shop-cards .cards .card .text .name button{
     background-color: transparent;
     border: none;
     outline: none;
-    font-size: 25px;
-    padding-inline-end: 5px;
+    width: 30px;
+    height: 30px;
     transition: var(--transition);
 }
-.shop-cards .cards .card .text .name button:hover{
+.shop-cards .cards .card .text .name button i{
+    transition: var(--transition);
+    font-size: var(--font-size-xl);
+    display: block;
+}
+.shop-cards .cards .card .text .name button:hover i{
     color: var(--color-accent);
+    font-weight: 900;
     scale: 1.2;
 }
-.shop-cards .cards .card .text .name button.active{
+.shop-cards .cards .card .text .name button.active i{
+    font-weight: 900;
     color: var(--color-red);
 }
 .shop-cards .cards .card .text .new-price {
@@ -299,3 +317,76 @@ input[type="range"] {
 }
 
 /* end shop footer" */
+
+/* ================= start nav imput media ================= */
+@media (max-width: 768px){
+    .shop-products .top-text h1 {
+        font-size: var(--font-size-xl);
+    }
+    .shop-products .full-data {
+        flex-direction: column;
+    }
+    .shop-products .full-data .filters{
+        width: 100%;
+        margin-top: 0;
+    }
+    .shop-products .full-data .filters .filters-data ul{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .shop-products .full-data .filters .range{
+        display: none;
+    }
+    .shop-products .full-data .filters .filters-data li{
+        width: fit-content;
+        height: 45px;
+        background-color: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius-m);
+        padding-block: 6px;
+        padding-inline: 4px 8px;
+        transition: var(--transition);
+    }
+    .shop-products .full-data .filters .filters-data li:has(input:checked){
+        background-color: var(--color-accent);
+        color: var(--color-btn-text);
+        border: none;
+    }
+    .shop-products .full-data .filters .filters-data label{
+        display: flex;
+        height: 100%;
+        width: 100%;
+        cursor: pointer;
+        align-items: center;
+    }
+    .shop-products .full-data .filters .filters-data input[type="radio"]{
+        width: 0;
+        height: 0;
+        background: none;
+        border: none;
+    }
+    .shop-products .full-data .filters button{
+        display: none;
+    }
+
+    .shop-products .shop-cards {
+        width: 100%;
+    }
+    .shop-products .shop-cards .top .search-bar{
+        width: 60%;
+    }
+    .shop-products .shop-cards .top select {
+        padding-inline-start: 5px;
+        width: 35%;
+    }
+    .shop-products .shop-cards .top .search-bar button {
+        width: unset;
+    }
+    .shop-cards .cards .card .text .name {
+        gap: 20px;
+    }
+    .shop-cards .cards .card .text .name p {
+        font-size: var(--font-size-n);
+    }
+}

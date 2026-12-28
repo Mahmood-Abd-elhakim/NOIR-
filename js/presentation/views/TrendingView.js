@@ -11,7 +11,7 @@ export class TrendingView{
                             <img class="img" src="${product.images[0]}" alt="${product.title}">
                             <img class="hover-img" src="${product.images[1]}" alt="${product.title}">
                         </a>
-                        <span><i class="fa-solid fa-heart"></i></span>
+                        <span><i class="fa-regular fa-heart fa-2xs"></i></span>
                     </div>
                     <div class="product-text">
                         <p>${product.title}</p>

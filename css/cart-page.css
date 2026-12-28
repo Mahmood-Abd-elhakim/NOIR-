@@ -125,7 +125,7 @@
     font-size: var(--font-size-l);
     font-weight: var(--font-weight-medium);
     border-right: 1px solid var(--color-border);
-    padding-right: 15px;
+    padding-inline-end: 15px;
 }
 .full-data .products .input{
     display: flex;
@@ -155,11 +155,18 @@
     margin-inline-start: auto;
 }
 .full-data .cart-data .footer button{
-    width: 150px;
-}
-.full-data .cart-data .footer .btn:hover{
-    background-color: var(--color-red);
+    background: none;
     border: none;
+    outline: none;
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-normal);
+    font-size: var(--font-size-m);
+    transition: var(--transition);
+    text-transform: uppercase;
+}
+.full-data .cart-data .footer button:hover{
+    color: var(--color-red);
+    transform: translateX(-10px);;
 }
 
 /* start clear-dialog */
@@ -197,20 +204,17 @@ dialog form button.btn{
     font-size: var(--font-size-s);
     text-transform: capitalize;
 }
-dialog form button.clear:hover{
+dialog form button.clear{
     background-color: var(--color-red);
     border: none;
 }
-
+dialog form button.clear:hover{
+    color: var(--color-red);
+    border-color :var(--color-red) ;
+}
 /* end clear-dialog */
 
 /* end full data  */
-
-
-
-
-
-
 
 /* start order summary  */
 .full-data .order-summary{
@@ -237,14 +241,14 @@ dialog form button.clear:hover{
     font-weight: var(--font-weight-normal);
 }
 .full-data .order-summary .shipping{
-    position: relative;
+   text-transform: capitalize;
 }
 .full-data .order-summary .tax{
     padding-bottom: 10px;
     border-bottom: 1px solid var(--color-border);
 }
-.full-data .order-summary .total b {
-    font-size: var(--font-size-l);
+.full-data .order-summary .total {
+    font-size: var(--font-size-m);
     font-weight: var(--font-weight-medium);
 }
 .full-data .order-summary button{
@@ -265,11 +269,66 @@ dialog form button.clear:hover{
     color: var(--color-accent);
     font-size: 18px;
 }
+/* end order summary  */
+
+
+/* ================= start media ================= */
+@media (max-width: 991px) {
+    .full-data{
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .full-data {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .full-data .cart-data {
+        width: 100%;
+    }
+    .full-data .products .product{
+        flex-wrap: wrap;
+        padding-bottom: 10px;
+    }
+    .full-data .products .product .img-flex img {
+        width: 125px;
+    }
+    .full-data .products .product .total-trash b {
+        padding-inline-end: 10px;
+        font-size: var(--font-size-m);
+    }
+    .full-data .products .product .total-trash button {
+        margin: 0 10px;
+        font-size: var(--font-size-n);
+    }
+    .full-data .products .input {
+        order: 4;
+        margin: auto;
+        width: 50%
+    }
+    
+    .full-data .order-summary{
+        width: 100%;
+        gap: 20px;
+    }
 
 
 
+}
 
-
+@media (max-width: 480px){
+    .full-data .products .input {
+        order: 4;
+        margin: unset;
+        margin-inline-end: auto;
+        margin-inline-start: 10px;
+    }
+    .full-data .products .product .total-trash{
+        order: 5;
+    }
+}
 
 
 
