@@ -7,7 +7,7 @@ export class TrendingView{
         return  `
                 <div class="product swiper-slide">
                     <div class="product-img">
-                        <a href="">
+                        <a href="items-details.html?id=${product.id}">
                             <img class="img" src="${product.images[0]}" alt="${product.title}">
                             <img class="hover-img" src="${product.images[1]}" alt="${product.title}">
                         </a>
