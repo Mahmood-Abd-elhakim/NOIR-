@@ -170,6 +170,7 @@ input[type="range"] {
     color: var(--color-btn-text);
     border-radius: var(--border-radius-s);
     font-size: var(--font-size-s);
+    z-index: 1;
 }
 .shop-cards .cards .card a{
     display: block;
@@ -332,6 +333,7 @@ input[type="range"] {
     }
     .shop-products .full-data .filters .filters-data ul{
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
     }
@@ -367,7 +369,11 @@ input[type="range"] {
         border: none;
     }
     .shop-products .full-data .filters button{
-        display: none;
+        min-width: 150px;
+        width: fit-content;
+        min-height: 35px;
+        height: auto;
+        margin-inline: unset;
     }
 
     .shop-products .shop-cards {

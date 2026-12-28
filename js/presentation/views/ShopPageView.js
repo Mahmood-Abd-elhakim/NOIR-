@@ -1,6 +1,10 @@
 export class ShopPageView{
     constructor(){
         this.cards = document.querySelector('.shop-cards .cards')
+        this.applyFilters = document.querySelector('#apply-filters')
+        this.categories = Array.from(
+            document.querySelectorAll('input[name="category"]')
+        )
     }
     render(products){
         const cardsArray = products.map(product => {
@@ -31,5 +35,15 @@ export class ShopPageView{
         });
         const cardsHtml = cardsArray.join('')
         this.cards.innerHTML = cardsHtml
+    }
+    getSelectedCategory(){
+        const selected = this.categories.find(input => input.checked)
+        return selected.value
+    }
+    bindApplyFilters(callback){
+        this.applyFilters.addEventListener('click', () => {
+            const category = this.getSelectedCategory()
+            callback(category)
+        })
     }
 }
